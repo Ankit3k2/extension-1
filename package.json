@@ -1,0 +1,23 @@
+{
+  "name": "extension",
+  "version": "1.0.0",
+  "description": "",
+  "main": "bg.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ankit3k2/extension-1.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Ankit3k2/extension-1/issues"
+  },
+  "homepage": "https://github.com/Ankit3k2/extension-1#readme",
+  "devDependencies": {
+    "@types/chrome": "^0.1.43"
+  }
+}
