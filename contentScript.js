@@ -11,12 +11,23 @@
         }
     })
 
-    const newVideoLoaded=async ()=>{
+    const fetchBookmarks=()=>{
+
+        return new Promise((resolve)=>{
+            chrome.storage.sync.get([currentVideo],(obj)=>{
+                resolve(obj[currentVideo] ? JSON.parse(obj[currentVideo]) : [] )
+            })
+        })
+
+    }
+
+    const newVideoLoaded = async ()=>{
         const bookmarkBtnExists = document.getElementsByClassName("bookmark-btn")[0]
+        currentVideoBookmarks = await fetchBookmarks()
         if(!bookmarkBtnExists){
             const bookmarkBtn = document.createElement("img")
-            bookmarkBtn.src = chrome.runtime.getURL("assets/bookmark.png")
-            bookmarkBtn.className = "ytp-btn"+"bookmark-btn"
+            bookmarkBtn.src = chrome.runtime.getURL("./assets/bookmark.png")
+            bookmarkBtn.className = "ytp-button bookmark-btn"
             bookmarkBtn.title="click to bookmark current timestamp"
 
 
@@ -28,17 +39,19 @@
             bookmarkBtn.addEventListener("click",addNewBookMarkEventHandler)
         }
     }
-    const addNewBookMarkEventHandler =()=>{
+    const addNewBookMarkEventHandler = async()=>{
 
         const currentTime = youtubePlayer.currentTime
         const newBookmark = {
             time: currentTime,
             desc: "Bookmark at " + getTime(currentTime)
         }
-        console,log(newBookmark)
+        console.log(newBookmark)
         chrome.storage.sync.set({
             [currentVideo]: JSON.stringify([...currentVideoBookmarks,newBookmark].sort((a,b)=> a.time - b.time))
         })
+
+        currentVideoBookmarks = await fetchBookmarks()
 
     }
     newVideoLoaded()
@@ -48,5 +61,5 @@ const getTime= t =>{
     let date = new Date(0)
     date.setSeconds(t)
 
-    return date.toISOString().substring(11,8)
+    return date.toISOString().substring(11,19)
 }
